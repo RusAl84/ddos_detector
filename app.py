@@ -327,8 +327,8 @@ if st.session_state.get('authentication_status'):
 
             # Ограничиваем количество фильтров (например, первые 5 числовых колонок)
             for col in numeric_cols[:5]:
-                min_val = float(df[col].min())
-                max_val = float(df[col].max())
+                min_val = float(df[col].min()-1)
+                max_val = float(df[col].max()+1)
                 default_min, default_max = min_val, max_val
 
                 # Логика для адаптации фильтра (например, порты до 65535)
